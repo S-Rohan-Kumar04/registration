@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Registration Form</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Online Application / Registration Form</h1>
+            <p>Please fill in your details below and click Submit.</p>
+        </header>
+
+        <main>
+            <div id="errorMsg" class="error-box" style="display: none;"></div>
+
+            <form id="regForm" action="submit.php" method="POST">
+                <div class="form-group">
+                    <label for="fullname">Full Name *</label>
+                    <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" placeholder="example@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number (10 digits) *</label>
+                    <input type="tel" id="phone" name="phone" placeholder="9876543210" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="dob">Date of Birth *</label>
+                    <input type="date" id="dob" name="dob" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Gender *</label>
+                    <div class="inline-options">
+                        <label><input type="radio" name="gender" value="Male" required> Male</label>
+                        <label><input type="radio" name="gender" value="Female"> Female</label>
+                        <label><input type="radio" name="gender" value="Other"> Other</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="course">Course Applied For *</label>
+                    <select id="course" name="course" required>
+                        <option value="">-- Select a Course --</option>
+                        <option value="B.E. Computer Science">B.E. Computer Science</option>
+                        <option value="B.E. Information Science">B.E. Information Science</option>
+                        <option value="B.E. Electronics &amp; Communication">B.E. Electronics &amp; Communication</option>
+                        <option value="BCA">BCA</option>
+                        <option value="MCA">MCA</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Skills / Interests</label>
+                    <div class="inline-options">
+                        <label><input type="checkbox" name="skills[]" value="HTML &amp; CSS"> HTML &amp; CSS</label>
+                        <label><input type="checkbox" name="skills[]" value="JavaScript"> JavaScript</label>
+                        <label><input type="checkbox" name="skills[]" value="PHP"> PHP</label>
+                        <label><input type="checkbox" name="skills[]" value="Python"> Python</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Permanent Address *</label>
+                    <textarea id="address" name="address" rows="3" placeholder="Enter your address" required></textarea>
+                </div>
+
+                <div class="btn-row">
+                    <button type="submit" id="submitBtn" class="btn">Submit Application</button>
+                    <button type="reset" id="resetBtn" class="btn btn-secondary">Reset</button>
+                </div>
+            </form>
+        </main>
+    </div>
+</body>
+</html>
