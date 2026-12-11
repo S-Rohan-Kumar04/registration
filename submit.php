@@ -9,6 +9,9 @@ function clean_input($value) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Application Submitted</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Newsreader:wght@500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="script.js" defer></script>
@@ -16,8 +19,8 @@ function clean_input($value) {
 <body>
     <div class="container">
         <header>
-            <h1>Application Details</h1>
-            <p>Submitted Registration Information</p>
+            <h1>Application received</h1>
+            <p>Your submitted registration information</p>
         </header>
 
         <main>
@@ -39,8 +42,9 @@ function clean_input($value) {
                 ?>
 
                 <div class="success-box">
-                    Registration Successful! Below are your submitted details.
+                    Registration successful. Please check the details below.
                 </div>
+                <p class="ref">Reference no: <strong><?php echo "APP-" . date("Ymd") . "-" . strtoupper(substr(md5($email . $phone . microtime()), 0, 5)); ?></strong> &middot; Submitted on <?php echo date("d M Y, h:i A"); ?></p>
 
                 <table class="result-table">
                     <tbody>
@@ -80,15 +84,15 @@ function clean_input($value) {
                 </table>
 
                 <div class="btn-row no-print">
-                    <button type="button" id="printBtn" class="btn">Print Application</button>
-                    <a href="index.html" class="btn btn-secondary">Back to Form</a>
+                    <button type="button" id="printBtn" class="btn">Print application</button>
+                    <a href="index.html" class="btn btn-secondary">Back to form</a>
                 </div>
             <?php else: ?>
                 <div class="error-box">
                     No form data submitted. Please fill out the registration form first.
                 </div>
                 <div class="btn-row">
-                    <a href="index.html" class="btn">Go to Registration Form</a>
+                    <a href="index.html" class="btn">Go to registration form</a>
                 </div>
             <?php endif; ?>
         </main>
